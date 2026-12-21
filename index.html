@@ -388,13 +388,18 @@ const subjects=[
   ["Introduction to counting",["Inclusion and exclusion","Pigeonhole principle","Permutations (with and without repetition)","Combinations (with and without repetition)","Binomial theorem","Pascal's identity"]],
   ["Recurrence",["Recurrence relations","Generating functions","Tower of Hanoi","Fibonacci series","Derangements: the hatcheck problem"]],
   ["Algebraic structures and morphisms",["Semigroups, monoids and groups","Congruence relations and quotient structures","Free and cyclic monoids and groups","Permutation groups","Substructures and normal subgroups","Rings, integral domains and fields"]]]},
+ {sem:3,code:"COA",name:"Computer Organization and Architecture",short:"Computer Org. & Architecture",color:"#8b5cf6",units:[
+  ["Digital principles and number systems",["Digital signals, digital logic and digital computers","Von Neumann architecture","Boolean laws and theorems","K-maps: 2, 3 and 4 variable","K-map simplification and don't-care conditions","SOP and POS forms","Number systems and conversions","Binary, octal and hexadecimal arithmetic","BCD addition and subtraction","Binary and decimal codes: ASCII, EBCDIC, Excess-3, Gray","Error detecting and correcting codes"]],
+  ["Combinational and sequential circuits",["Half adder and full adder","Subtractors","Decoders and encoders","Multiplexers and demultiplexers","Flip-flops: SR, D, JK and T","4-bit register with parallel load","Bidirectional shift register with parallel load","4-bit synchronous and asynchronous binary counters"]],
+  ["Basic computer organization and CPU",["Instruction codes and computer registers","Computer instructions","Timing and control","Instruction cycle","Memory-reference instructions","Input-output and interrupts","Design of basic computer and accumulator logic","General register and stack organization","Instruction formats and addressing modes","Data transfer, manipulation and program control","RISC vs CISC"]],
+  ["Pipelining, I/O and memory organization",["Parallel processing","Arithmetic and instruction pipelines","RISC pipeline","Peripheral devices and I/O interface","Asynchronous data transfer and modes of transfer","Priority interrupt","Direct memory access (DMA) and IOP","Memory hierarchy, main and auxiliary memory","Associative memory","Cache memory","Virtual memory and memory management hardware"]]]},
  {sem:3,code:"EVS",name:"Environmental Science",color:"#65a30d",hours:30,units:[
   ["Air pollution",["Air quality standards and norms (OSHA, NIOSH, CPCB, WBPCB)","Monitoring air pollutants: SOx, NOx, NH3, hydrocarbons, VOCs, CO","Particulate matter: SPM, RPM, PM2.5","Indoor air pollutants","Photochemical smog and acid rain","Greenhouse gas effect","Wind-rose and wind speed"]],
   ["Water pollution",["Water quality standards (CPCB and MoEF)","Physical and chemical parameters","Dissolved oxygen (DO), BOD and COD","Total organic carbon, nitrogen, sulfur and phosphorus","Chlorine, heavy metals (Pb, As, Hg) and pesticides"]],
   ["Waste water treatment and solid waste",["Physical and chemical waste water treatment","Aerobic and anaerobic (UASB) treatment","Waste recycling","Solid waste treatment and recycling"]],
   ["Environmental sampling, analysis, emission and control",["Sampling techniques: air, water and soil","UV-Vis spectrophotometry","GC and HPLC","Fugitive emissions","BTX analysis","Emission control equipment"]]]}
 ];
-const papers={EVS:[],NLDS:[[2024,"End semester"],[2023,"End semester"]],DE:[[2024,"End semester"],[2023,"Mid semester"]],AGAI:[[2024,"End semester"]],CP:[[2024,"End semester"],[2023,"End semester"]],DM:[[2024,"End semester"]]};
+const papers={COA:[],EVS:[],NLDS:[[2024,"End semester"],[2023,"End semester"]],DE:[[2024,"End semester"],[2023,"Mid semester"]],AGAI:[[2024,"End semester"]],CP:[[2024,"End semester"],[2023,"End semester"]],DM:[[2024,"End semester"]]};
 const ACCENTS=[["Yellow","#ffd84d"],["Mint","#7ee0b5"],["Pink","#ff9ec7"],["Sky","#9cc7ff"],["Orange","#ffb470"]];
 
 const topics=[];
@@ -510,7 +515,7 @@ $("q").addEventListener("input",e=>{st.q=e.target.value.trim();render()});
 addEventListener("claude:export",e=>e.detail.setRows("#view",topics.map(t=>({Subject:subj(t.code).name,Unit:t.unitName,Topic:t.name,Done:done[t.id]?"Yes":"No",Notes:notes[t.id]||""}))));
 
 // landing
-$("pagelist").innerHTML=subjects.filter(s=>s.sem===3).map((s,i)=>`<div class="entry"><svg class="tk" viewBox="0 0 26 26" aria-hidden="true"><path d="M4 14l6 6L23 5" style="transition-delay:${1+i*.35}s"/></svg><span class="nm">${esc(s.name)}${i===2?`<svg class="circ" viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true"><path d="M30 6C120-2 290 2 296 18S200 40 120 38 2 34 6 20 60 4 140 3" style="transition-delay:2.4s"/></svg>`:""}</span><span class="lead"></span><span class="ct">${topics.filter(t=>t.code===s.code).length} topics</span></div>`).join("");
+$("pagelist").innerHTML=subjects.filter(s=>s.sem===3).map((s,i)=>`<div class="entry"><svg class="tk" viewBox="0 0 26 26" aria-hidden="true"><path d="M4 14l6 6L23 5" style="transition-delay:${1+i*.35}s"/></svg><span class="nm">${esc(s.short||s.name)}${i===2?`<svg class="circ" viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true"><path d="M30 6C120-2 290 2 296 18S200 40 120 38 2 34 6 20 60 4 140 3" style="transition-delay:2.4s"/></svg>`:""}</span><span class="lead"></span><span class="ct">${topics.filter(t=>t.code===s.code).length} topics</span></div>`).join("");
 const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 requestAnimationFrame(()=>requestAnimationFrame(()=>$("land").classList.add("go")));
 let timer;
