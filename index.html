@@ -252,6 +252,8 @@ textarea{border:2px solid var(--line);border-radius:6px;background:var(--paper);
 .sib{all:unset;cursor:pointer;height:40px;padding:0 14px;border:2px solid var(--line);border-radius:4px;font-weight:700;font-size:.88rem;display:flex;align-items:center;flex:none;background:var(--acc);color:#151515}
 .sib:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 @media(max-width:860px){.top .sp{display:none}}
+.ni{align-items:flex-start;gap:12px}.ni .dot{margin-top:.5em}.ni .tx{display:block;font-weight:500;line-height:1.35}.ni .tx small{display:block;font:600 1rem/1.2 Caveat,cursive;color:var(--soft);margin-top:2px}
+@media(max-width:600px){.ni{padding:10px 14px}.ni .tx{font-size:.95rem}}
 .sib.av2{width:40px;padding:0;justify-content:center;border-radius:50%;box-sizing:border-box}
 .signbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;border:2px solid var(--line);border-radius:6px;padding:14px 16px;margin-bottom:24px;background:var(--hover)}
 .signbar span{font-weight:600}
@@ -461,8 +463,8 @@ function render(){
     v.innerHTML=`${authUser===null?`<div class="signbar"><span>Sign in to save your ticks and notes on every device.</span><button class="sbtn" data-signin>Sign in with Google</button></div>`:""}<h1>Semester <span class="hl2">${st.sem}</span></h1><p class="sub">pick a subject, or carry on where you left off</p>
     <div class="stats"><div class="stat"><b>${semT.length?Math.round(100*d/semT.length):0}%</b><small>Syllabus complete</small></div><div class="stat"><b>${d}<span class="muted" style="font-size:1rem;font-weight:500"> / ${semT.length}</span></b><small>Topics done</small></div><div class="stat"><b>${nn}</b><small>Topics with notes</small></div></div>
     <h2>Subjects</h2><div class="cards">${ss.map(s=>{const [a,b]=cnt(s.code),p=pct(s.code);return `<button class="card" data-code="${s.code}"><span class="t"><span class="dot" style="background:${s.color}"></span>${esc(s.name)}</span><div class="track"><i style="width:${p}%;background:${s.color}"></i></div><small>${a} of ${b} topics · ${s.units.length} modules</small></button>`}).join("")}</div>
-    ${next.length?`<h2>Continue studying</h2><div class="next">${next.map(t=>`<button class="ni" data-topic="${t.id}"><span class="dot" style="background:${subj(t.code).color}"></span><span class="tx">${esc(t.name)}</span><small>${esc(subj(t.code).name)}</small></button>`).join("")}</div>`:""}
-    <p class="foot">Sample syllabus. Your own topics, videos and notes from the template will replace it.</p>`;return;
+    ${next.length?`<h2>Continue studying</h2><div class="next">${next.map(t=>`<button class="ni" data-topic="${t.id}"><span class="dot" style="background:${subj(t.code).color}"></span><span class="tx">${esc(t.name)}<small>${esc(subj(t.code).short||subj(t.code).name)}</small></span></button>`).join("")}</div>`:""}
+    `;return;
   }
   if(st.page==="notes"){
     const w=topics.filter(t=>notes[t.id]&&ss.some(s=>s.code===t.code));
