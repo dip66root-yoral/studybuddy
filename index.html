@@ -431,11 +431,10 @@ const subjects=[
   ["Arrays and strings",["1D and 2D arrays","Strings and string functions"]],
   ["Pointers and memory",["Pointers basics","Pointers with arrays and functions","Dynamic memory allocation"]],
   ["Structures and files",["Structures and unions","File handling"]]]},
- {sem:3,code:"DM",name:"Discrete Mathematics",color:"#10b981",units:[
-  ["Propositional logic",["Logical operators","Propositional equivalences","Normal forms","Validity and satisfiability of arguments","Forward proof","Proof by contradiction","Contrapositive proofs","Proof of necessity and sufficiency"]],
-  ["Introduction to counting",["Inclusion and exclusion","Pigeonhole principle","Permutations (with and without repetition)","Combinations (with and without repetition)","Binomial theorem","Pascal's identity"]],
-  ["Recurrence",["Recurrence relations","Generating functions","Tower of Hanoi","Fibonacci series","Derangements: the hatcheck problem"]],
-  ["Algebraic structures and morphisms",["Semigroups, monoids and groups","Congruence relations and quotient structures","Free and cyclic monoids and groups","Permutation groups","Substructures and normal subgroups","Rings, integral domains and fields"]]]},
+ {sem:3,code:"DM",name:"Discrete Mathematics",short:"Maths III (Discrete Maths)",color:"#10b981",units:[
+  ["Logic and proof techniques",[["Logical operators","DM-1-1"],["Truth tables","DM-e1"],["Propositional equivalences","DM-1-2"],["Tautology, contradiction and contingency","DM-e2"],["Forward proof","DM-1-5"],["Proof by contradiction","DM-1-6"],["Contrapositive proofs","DM-1-7"],["Proof of necessity and sufficiency","DM-1-8"],["Equivalent statements","DM-e3"]]],
+  ["Counting and recurrence",[["Inclusion and exclusion, with applications","DM-2-1"],["Pigeonhole principle","DM-2-2"],["Permutations (with and without repetition)","DM-2-3"],["Combinations (with and without repetition)","DM-2-4"],["Binomial theorem","DM-2-5"],["Pascal's identity","DM-2-6"],["Recurrence relations: construction and solutions","DM-3-1"]]],
+  ["Algebraic structures",[["Semigroups, monoids and groups","DM-4-1"],["Congruence relations and quotient structures","DM-4-2"],["Cyclic groups","DM-4-3"],["Permutation (symmetric) groups","DM-4-4"],["Subgroups","DM-4-5"],["Order and inverse of an element in a group","DM-e4"],["Rings, integral domains and fields","DM-4-6"]]]]},
  {sem:3,code:"COA",name:"Computer Organization and Architecture",short:"Computer Org. & Architecture",color:"#8b5cf6",units:[
   ["Digital principles and number systems",["Digital signals, digital logic and digital computers","Von Neumann architecture","Boolean laws and theorems","K-maps: 2, 3 and 4 variable","K-map simplification and don't-care conditions","SOP and POS forms","Number systems and conversions","Binary, octal and hexadecimal arithmetic","BCD addition and subtraction","Binary and decimal codes: ASCII, EBCDIC, Excess-3, Gray","Error detecting and correcting codes"]],
   ["Combinational and sequential circuits",["Half adder and full adder","Subtractors","Decoders and encoders","Multiplexers and demultiplexers","Flip-flops: SR, D, JK and T","4-bit register with parallel load","Bidirectional shift register with parallel load","4-bit synchronous and asynchronous binary counters"]],
@@ -523,7 +522,7 @@ const QZ={
 const ACCENTS=[["Yellow","#ffd84d"],["Mint","#7ee0b5"],["Pink","#ff9ec7"],["Sky","#9cc7ff"],["Orange","#ffb470"]];
 
 const topics=[];
-for(const s of subjects)s.units.forEach(([u,ts],ui)=>ts.forEach((t,ti)=>topics.push({id:`${s.code}-${ui+1}-${ti+1}`,code:s.code,unit:ui,unitName:u,name:t})));
+for(const s of subjects)s.units.forEach(([u,ts],ui)=>ts.forEach((t,ti)=>topics.push({id:Array.isArray(t)?t[1]:`${s.code}-${ui+1}-${ti+1}`,code:s.code,unit:ui,unitName:u,name:Array.isArray(t)?t[0]:t})));
 const subj=c=>subjects.find(s=>s.code===c), top=id=>topics.find(t=>t.id===id);
 const yt=t=>"https://www.youtube.com/results?search_query="+encodeURIComponent(t.name+" "+subj(t.code).name);
 const store={get(k,d){try{return JSON.parse(localStorage.getItem("sb2:"+k))??d}catch{return d}},set(k,v){try{localStorage.setItem("sb2:"+k,JSON.stringify(v))}catch{};if(k==="done"||k==="notes"||k==="qb"||k==="quiz")cloud.save()}};
